@@ -1,0 +1,300 @@
+{
+  "first": {
+    "state": "mortar_evidence_ready",
+    "issuable": true,
+    "panel": "bay-c-west",
+    "recipe": "trial-lime-12",
+    "curing_day": 28,
+    "method": "capillary-scale-a",
+    "diagnostic": {
+      "metric": "weathered-brick-lab-compatibility",
+      "expected": {
+        "samples": [
+          "P01",
+          "P02"
+        ],
+        "curing_day": 28,
+        "capillary_ratio_permille": [
+          860,
+          1210
+        ],
+        "max_compression_mpa10": 56
+      },
+      "observed": {
+        "matched_samples": 2,
+        "missing_samples": [],
+        "repeated_samples": [],
+        "outside_capillary_band": [],
+        "overstrength_samples": [],
+        "unregistered_samples": []
+      },
+      "failed": [],
+      "violation_count": 0
+    }
+  },
+  "second": {
+    "state": "mortar_compatibility_review",
+    "issuable": false,
+    "diagnostic": {
+      "metric": "weathered-brick-lab-compatibility",
+      "expected": {
+        "samples": [
+          "P01",
+          "P02"
+        ],
+        "curing_day": 28,
+        "capillary_ratio_permille": [
+          860,
+          1210
+        ],
+        "max_compression_mpa10": 56
+      },
+      "observed": {
+        "matched_samples": 2,
+        "missing_samples": [],
+        "repeated_samples": [],
+        "outside_capillary_band": [
+          "P02"
+        ],
+        "overstrength_samples": [
+          "P02"
+        ],
+        "unregistered_samples": []
+      },
+      "failed": [
+        "capillary_band",
+        "compression_limit"
+      ],
+      "violation_count": 2
+    }
+  },
+  "initial": {
+    "shelf": "reading-room",
+    "edition": "morning-edition",
+    "expected_generation": 0,
+    "rows": [
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-1",
+        "record": {
+          "heading": "西窗墙板既有砖材参照",
+          "quotation": "28 天毛细比值范围 860 至不足 1210，抗压指标上限 56。",
+          "site": "kiln-lane-house",
+          "panel": "bay-c-west",
+          "recipe": "trial-lime-12",
+          "campaign": "spring-28",
+          "kind": "substrate-reference",
+          "details": {
+            "day": 28,
+            "method": "capillary-scale-a",
+            "capillary_ratio_permille": [
+              860,
+              1210
+            ],
+            "compression_mpa10": 56
+          }
+        }
+      },
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-2",
+        "record": {
+          "heading": "试件账板",
+          "quotation": "本组试件 P01、P02 均须进行同法测量。",
+          "site": "kiln-lane-house",
+          "panel": "bay-c-west",
+          "recipe": "trial-lime-12",
+          "campaign": "spring-28",
+          "kind": "sampling-register",
+          "details": {
+            "samples": [
+              "P01",
+              "P02"
+            ]
+          }
+        }
+      },
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-3",
+        "record": {
+          "heading": "P01 原始测量卡",
+          "quotation": "P01：毛细比值 1060，抗压指标 43。",
+          "site": "kiln-lane-house",
+          "panel": "bay-c-west",
+          "recipe": "trial-lime-12",
+          "campaign": "spring-28",
+          "kind": "lab-check",
+          "details": {
+            "day": 28,
+            "method": "capillary-scale-a",
+            "capillary_ratio_permille": 1060,
+            "compression_mpa10": 43,
+            "sample": "P01"
+          }
+        }
+      },
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-4",
+        "record": {
+          "heading": "P02 原始测量卡",
+          "quotation": "P02：毛细比值 1060，抗压指标 43。",
+          "site": "kiln-lane-house",
+          "panel": "bay-c-west",
+          "recipe": "trial-lime-12",
+          "campaign": "spring-28",
+          "kind": "lab-check",
+          "details": {
+            "day": 28,
+            "method": "capillary-scale-a",
+            "capillary_ratio_permille": 1060,
+            "compression_mpa10": 43,
+            "sample": "P02"
+          }
+        }
+      },
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "damaged-import",
+        "record": {
+          "heading": "西窗墙板既有砖材参照",
+          "quotation": "28 天毛细比值范围 860 至不足 1210，抗压指标上限 56。",
+          "site": "kiln-lane-house",
+          "panel": "bay-c-west",
+          "recipe": "trial-lime-12",
+          "campaign": "spring-28",
+          "kind": "substrate-reference",
+          "details": {
+            "day": 28,
+            "method": "capillary-scale-a",
+            "capillary_ratio_permille": [
+              1210,
+              860
+            ],
+            "compression_mpa10": 56
+          }
+        }
+      }
+    ]
+  },
+  "revised": {
+    "shelf": "reading-room",
+    "edition": "afternoon-edition",
+    "expected_generation": 1,
+    "rows": [
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-4",
+        "record": {
+          "heading": "P02 原始测量卡",
+          "quotation": "录入批次将 P02 登记为比值 1320、抗压 61。",
+          "site": "kiln-lane-house",
+          "panel": "bay-c-west",
+          "recipe": "trial-lime-12",
+          "campaign": "spring-28",
+          "kind": "lab-check",
+          "details": {
+            "day": 28,
+            "method": "capillary-scale-a",
+            "capillary_ratio_permille": 1320,
+            "compression_mpa10": 61,
+            "sample": "P02"
+          }
+        }
+      }
+    ]
+  },
+  "repaired": {
+    "shelf": "reading-room",
+    "edition": "verified-edition",
+    "expected_generation": 2,
+    "rows": [
+      {
+        "operation": "upsert",
+        "scope": "published",
+        "starts": 10,
+        "until": 100,
+        "document": "bulletin-4",
+        "record": {
+          "heading": "P02 原始测量卡",
+          "quotation": "复测签收卡确认 P02：毛细比值 1060，抗压指标 43。",
+          "site": "kiln-lane-house",
+          "panel": "bay-c-west",
+          "recipe": "trial-lime-12",
+          "campaign": "spring-28",
+          "kind": "lab-check",
+          "details": {
+            "day": 28,
+            "method": "capillary-scale-a",
+            "capillary_ratio_permille": 1060,
+            "compression_mpa10": 43,
+            "sample": "P02"
+          }
+        }
+      }
+    ]
+  },
+  "grant": {
+    "shelf": "reading-room",
+    "actor": "lead-reader",
+    "expected_epoch": 0,
+    "expires": 80,
+    "role": "editor",
+    "channels": [
+      "conservation-desk"
+    ],
+    "scopes": [
+      "published"
+    ],
+    "sponsor": "none"
+  },
+  "request": {
+    "shelf": "reading-room",
+    "actor": "lead-reader",
+    "channel": "conservation-desk",
+    "query": {
+      "words": "西窗 毛细吸水",
+      "site": "kiln-lane-house",
+      "panel": "bay-c-west",
+      "recipe": "trial-lime-12",
+      "campaign": "spring-28",
+      "method": "capillary-scale-a"
+    }
+  },
+  "file": {
+    "file": "counter-question-12",
+    "actor": "lead-reader"
+  },
+  "handoff": {
+    "file": "counter-question-12",
+    "actor": "lead-reader",
+    "copy": "receipt-12"
+  },
+  "changes": {
+    "method": "capillary-scale-b"
+  },
+  "stage": "stage-mortar-lab-bundle",
+  "publish": "publish-mortar-lab-bundle",
+  "search": "find-mortar-compatibility-records",
+  "open": "open-mortar-citation-question",
+  "diagnose": "diagnose-mortar-compatibility"
+}

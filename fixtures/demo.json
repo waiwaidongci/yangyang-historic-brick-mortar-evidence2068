@@ -1,0 +1,930 @@
+[
+  {
+    "action": "open-evidence-shelf",
+    "data": {
+      "shelf": "reading-room",
+      "clock": 10
+    },
+    "expect": {
+      "clock": 10
+    }
+  },
+  {
+    "action": "register-audience",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "expected_epoch": 0,
+      "expires": 80,
+      "role": "editor",
+      "channels": [
+        "conservation-desk"
+      ],
+      "scopes": [
+        "published"
+      ],
+      "sponsor": "none"
+    },
+    "expect": {
+      "epoch": 1
+    }
+  },
+  {
+    "action": "stage-mortar-lab-bundle",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "morning-edition",
+      "expected_generation": 0,
+      "rows": [
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-1",
+          "record": {
+            "heading": "西窗墙板既有砖材参照",
+            "quotation": "28 天毛细比值范围 860 至不足 1210，抗压指标上限 56。",
+            "site": "kiln-lane-house",
+            "panel": "bay-c-west",
+            "recipe": "trial-lime-12",
+            "campaign": "spring-28",
+            "kind": "substrate-reference",
+            "details": {
+              "day": 28,
+              "method": "capillary-scale-a",
+              "capillary_ratio_permille": [
+                860,
+                1210
+              ],
+              "compression_mpa10": 56
+            }
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-2",
+          "record": {
+            "heading": "试件账板",
+            "quotation": "本组试件 P01、P02 均须进行同法测量。",
+            "site": "kiln-lane-house",
+            "panel": "bay-c-west",
+            "recipe": "trial-lime-12",
+            "campaign": "spring-28",
+            "kind": "sampling-register",
+            "details": {
+              "samples": [
+                "P01",
+                "P02"
+              ]
+            }
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-3",
+          "record": {
+            "heading": "P01 原始测量卡",
+            "quotation": "P01：毛细比值 1060，抗压指标 43。",
+            "site": "kiln-lane-house",
+            "panel": "bay-c-west",
+            "recipe": "trial-lime-12",
+            "campaign": "spring-28",
+            "kind": "lab-check",
+            "details": {
+              "day": 28,
+              "method": "capillary-scale-a",
+              "capillary_ratio_permille": 1060,
+              "compression_mpa10": 43,
+              "sample": "P01"
+            }
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-4",
+          "record": {
+            "heading": "P02 原始测量卡",
+            "quotation": "P02：毛细比值 1060，抗压指标 43。",
+            "site": "kiln-lane-house",
+            "panel": "bay-c-west",
+            "recipe": "trial-lime-12",
+            "campaign": "spring-28",
+            "kind": "lab-check",
+            "details": {
+              "day": 28,
+              "method": "capillary-scale-a",
+              "capillary_ratio_permille": 1060,
+              "compression_mpa10": 43,
+              "sample": "P02"
+            }
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "damaged-import",
+          "record": {
+            "heading": "西窗墙板既有砖材参照",
+            "quotation": "28 天毛细比值范围 860 至不足 1210，抗压指标上限 56。",
+            "site": "kiln-lane-house",
+            "panel": "bay-c-west",
+            "recipe": "trial-lime-12",
+            "campaign": "spring-28",
+            "kind": "substrate-reference",
+            "details": {
+              "day": 28,
+              "method": "capillary-scale-a",
+              "capillary_ratio_permille": [
+                1210,
+                860
+              ],
+              "compression_mpa10": 56
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 4,
+      "rejected": [
+        {
+          "row": 5,
+          "reason": "invalid_change"
+        }
+      ]
+    }
+  },
+  {
+    "action": "stage-mortar-lab-bundle",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "morning-edition",
+      "expected_generation": 0,
+      "rows": [
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-1",
+          "record": {
+            "heading": "西窗墙板既有砖材参照",
+            "quotation": "28 天毛细比值范围 860 至不足 1210，抗压指标上限 56。",
+            "site": "kiln-lane-house",
+            "panel": "bay-c-west",
+            "recipe": "trial-lime-12",
+            "campaign": "spring-28",
+            "kind": "substrate-reference",
+            "details": {
+              "day": 28,
+              "method": "capillary-scale-a",
+              "capillary_ratio_permille": [
+                860,
+                1210
+              ],
+              "compression_mpa10": 56
+            }
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-2",
+          "record": {
+            "heading": "试件账板",
+            "quotation": "本组试件 P01、P02 均须进行同法测量。",
+            "site": "kiln-lane-house",
+            "panel": "bay-c-west",
+            "recipe": "trial-lime-12",
+            "campaign": "spring-28",
+            "kind": "sampling-register",
+            "details": {
+              "samples": [
+                "P01",
+                "P02"
+              ]
+            }
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-3",
+          "record": {
+            "heading": "P01 原始测量卡",
+            "quotation": "P01：毛细比值 1060，抗压指标 43。",
+            "site": "kiln-lane-house",
+            "panel": "bay-c-west",
+            "recipe": "trial-lime-12",
+            "campaign": "spring-28",
+            "kind": "lab-check",
+            "details": {
+              "day": 28,
+              "method": "capillary-scale-a",
+              "capillary_ratio_permille": 1060,
+              "compression_mpa10": 43,
+              "sample": "P01"
+            }
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-4",
+          "record": {
+            "heading": "P02 原始测量卡",
+            "quotation": "P02：毛细比值 1060，抗压指标 43。",
+            "site": "kiln-lane-house",
+            "panel": "bay-c-west",
+            "recipe": "trial-lime-12",
+            "campaign": "spring-28",
+            "kind": "lab-check",
+            "details": {
+              "day": 28,
+              "method": "capillary-scale-a",
+              "capillary_ratio_permille": 1060,
+              "compression_mpa10": 43,
+              "sample": "P02"
+            }
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "damaged-import",
+          "record": {
+            "heading": "西窗墙板既有砖材参照",
+            "quotation": "28 天毛细比值范围 860 至不足 1210，抗压指标上限 56。",
+            "site": "kiln-lane-house",
+            "panel": "bay-c-west",
+            "recipe": "trial-lime-12",
+            "campaign": "spring-28",
+            "kind": "substrate-reference",
+            "details": {
+              "day": 28,
+              "method": "capillary-scale-a",
+              "capillary_ratio_permille": [
+                1210,
+                860
+              ],
+              "compression_mpa10": 56
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "replayed": true
+    }
+  },
+  {
+    "action": "publish-mortar-lab-bundle",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "morning-edition",
+      "expected_generation": 0
+    },
+    "expect": {
+      "generation": 1
+    }
+  },
+  {
+    "action": "find-mortar-compatibility-records",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "channel": "conservation-desk",
+      "query": {
+        "words": "西窗 毛细吸水",
+        "site": "kiln-lane-house",
+        "panel": "bay-c-west",
+        "recipe": "trial-lime-12",
+        "campaign": "spring-28",
+        "method": "capillary-scale-a"
+      }
+    },
+    "expect": {
+      "decision": {
+        "state": "mortar_evidence_ready",
+        "issuable": true,
+        "panel": "bay-c-west",
+        "recipe": "trial-lime-12",
+        "curing_day": 28,
+        "method": "capillary-scale-a",
+        "diagnostic": {
+          "metric": "weathered-brick-lab-compatibility",
+          "expected": {
+            "samples": [
+              "P01",
+              "P02"
+            ],
+            "curing_day": 28,
+            "capillary_ratio_permille": [
+              860,
+              1210
+            ],
+            "max_compression_mpa10": 56
+          },
+          "observed": {
+            "matched_samples": 2,
+            "missing_samples": [],
+            "repeated_samples": [],
+            "outside_capillary_band": [],
+            "overstrength_samples": [],
+            "unregistered_samples": []
+          },
+          "failed": [],
+          "violation_count": 0
+        }
+      },
+      "edition": "morning-edition"
+    }
+  },
+  {
+    "action": "open-mortar-citation-question",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "channel": "conservation-desk",
+      "query": {
+        "words": "西窗 毛细吸水",
+        "site": "kiln-lane-house",
+        "panel": "bay-c-west",
+        "recipe": "trial-lime-12",
+        "campaign": "spring-28",
+        "method": "capillary-scale-a"
+      },
+      "file": "counter-question-12"
+    },
+    "expect": {
+      "turn": 1,
+      "decision": {
+        "state": "mortar_evidence_ready",
+        "issuable": true,
+        "panel": "bay-c-west",
+        "recipe": "trial-lime-12",
+        "curing_day": 28,
+        "method": "capillary-scale-a",
+        "diagnostic": {
+          "metric": "weathered-brick-lab-compatibility",
+          "expected": {
+            "samples": [
+              "P01",
+              "P02"
+            ],
+            "curing_day": 28,
+            "capillary_ratio_permille": [
+              860,
+              1210
+            ],
+            "max_compression_mpa10": 56
+          },
+          "observed": {
+            "matched_samples": 2,
+            "missing_samples": [],
+            "repeated_samples": [],
+            "outside_capillary_band": [],
+            "overstrength_samples": [],
+            "unregistered_samples": []
+          },
+          "failed": [],
+          "violation_count": 0
+        }
+      }
+    }
+  },
+  {
+    "action": "prepare-evidence-copy",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "copy": "receipt-12",
+      "turn": 1
+    },
+    "expect": {
+      "status": "pending"
+    }
+  },
+  {
+    "action": "issue-evidence-copy",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "copy": "receipt-12"
+    },
+    "expect": {
+      "status": "issued"
+    }
+  },
+  {
+    "action": "stage-mortar-lab-bundle",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "afternoon-edition",
+      "expected_generation": 1,
+      "rows": [
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-4",
+          "record": {
+            "heading": "P02 原始测量卡",
+            "quotation": "录入批次将 P02 登记为比值 1320、抗压 61。",
+            "site": "kiln-lane-house",
+            "panel": "bay-c-west",
+            "recipe": "trial-lime-12",
+            "campaign": "spring-28",
+            "kind": "lab-check",
+            "details": {
+              "day": 28,
+              "method": "capillary-scale-a",
+              "capillary_ratio_permille": 1320,
+              "compression_mpa10": 61,
+              "sample": "P02"
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 1
+    }
+  },
+  {
+    "action": "find-mortar-compatibility-records",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "channel": "conservation-desk",
+      "query": {
+        "words": "西窗 毛细吸水",
+        "site": "kiln-lane-house",
+        "panel": "bay-c-west",
+        "recipe": "trial-lime-12",
+        "campaign": "spring-28",
+        "method": "capillary-scale-a"
+      }
+    },
+    "expect": {
+      "decision": {
+        "state": "mortar_evidence_ready",
+        "issuable": true,
+        "panel": "bay-c-west",
+        "recipe": "trial-lime-12",
+        "curing_day": 28,
+        "method": "capillary-scale-a",
+        "diagnostic": {
+          "metric": "weathered-brick-lab-compatibility",
+          "expected": {
+            "samples": [
+              "P01",
+              "P02"
+            ],
+            "curing_day": 28,
+            "capillary_ratio_permille": [
+              860,
+              1210
+            ],
+            "max_compression_mpa10": 56
+          },
+          "observed": {
+            "matched_samples": 2,
+            "missing_samples": [],
+            "repeated_samples": [],
+            "outside_capillary_band": [],
+            "overstrength_samples": [],
+            "unregistered_samples": []
+          },
+          "failed": [],
+          "violation_count": 0
+        }
+      },
+      "generation": 1
+    }
+  },
+  {
+    "action": "publish-mortar-lab-bundle",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "afternoon-edition",
+      "expected_generation": 1
+    },
+    "expect": {
+      "generation": 2
+    }
+  },
+  {
+    "action": "read-current-evidence",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "turn": 1
+    },
+    "expect": {
+      "changed": true,
+      "decision": {
+        "state": "mortar_compatibility_review",
+        "issuable": false,
+        "diagnostic": {
+          "metric": "weathered-brick-lab-compatibility",
+          "expected": {
+            "samples": [
+              "P01",
+              "P02"
+            ],
+            "curing_day": 28,
+            "capillary_ratio_permille": [
+              860,
+              1210
+            ],
+            "max_compression_mpa10": 56
+          },
+          "observed": {
+            "matched_samples": 2,
+            "missing_samples": [],
+            "repeated_samples": [],
+            "outside_capillary_band": [
+              "P02"
+            ],
+            "overstrength_samples": [
+              "P02"
+            ],
+            "unregistered_samples": []
+          },
+          "failed": [
+            "capillary_band",
+            "compression_limit"
+          ],
+          "violation_count": 2
+        }
+      }
+    }
+  },
+  {
+    "action": "issue-evidence-copy",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "copy": "receipt-12"
+    },
+    "error": 410
+  },
+  {
+    "action": "diagnose-mortar-compatibility",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "channel": "conservation-desk",
+      "query": {
+        "words": "西窗 毛细吸水",
+        "site": "kiln-lane-house",
+        "panel": "bay-c-west",
+        "recipe": "trial-lime-12",
+        "campaign": "spring-28",
+        "method": "capillary-scale-a"
+      }
+    },
+    "expect": {
+      "diagnostic": {
+        "metric": "weathered-brick-lab-compatibility",
+        "expected": {
+          "samples": [
+            "P01",
+            "P02"
+          ],
+          "curing_day": 28,
+          "capillary_ratio_permille": [
+            860,
+            1210
+          ],
+          "max_compression_mpa10": 56
+        },
+        "observed": {
+          "matched_samples": 2,
+          "missing_samples": [],
+          "repeated_samples": [],
+          "outside_capillary_band": [
+            "P02"
+          ],
+          "overstrength_samples": [
+            "P02"
+          ],
+          "unregistered_samples": []
+        },
+        "failed": [
+          "capillary_band",
+          "compression_limit"
+        ],
+        "violation_count": 2
+      },
+      "issuable": false,
+      "violation_count": 2
+    }
+  },
+  {
+    "action": "record-evidence-diagnostic",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "turn": 1,
+      "check": "reference-reconciliation"
+    },
+    "expect": {
+      "diagnostic": {
+        "metric": "weathered-brick-lab-compatibility",
+        "expected": {
+          "samples": [
+            "P01",
+            "P02"
+          ],
+          "curing_day": 28,
+          "capillary_ratio_permille": [
+            860,
+            1210
+          ],
+          "max_compression_mpa10": 56
+        },
+        "observed": {
+          "matched_samples": 2,
+          "missing_samples": [],
+          "repeated_samples": [],
+          "outside_capillary_band": [
+            "P02"
+          ],
+          "overstrength_samples": [
+            "P02"
+          ],
+          "unregistered_samples": []
+        },
+        "failed": [
+          "capillary_band",
+          "compression_limit"
+        ],
+        "violation_count": 2
+      },
+      "issuable": false
+    }
+  },
+  {
+    "action": "stage-mortar-lab-bundle",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "verified-edition",
+      "expected_generation": 2,
+      "rows": [
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-4",
+          "record": {
+            "heading": "P02 原始测量卡",
+            "quotation": "复测签收卡确认 P02：毛细比值 1060，抗压指标 43。",
+            "site": "kiln-lane-house",
+            "panel": "bay-c-west",
+            "recipe": "trial-lime-12",
+            "campaign": "spring-28",
+            "kind": "lab-check",
+            "details": {
+              "day": 28,
+              "method": "capillary-scale-a",
+              "capillary_ratio_permille": 1060,
+              "compression_mpa10": 43,
+              "sample": "P02"
+            }
+          }
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 1
+    }
+  },
+  {
+    "action": "publish-mortar-lab-bundle",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "verified-edition",
+      "expected_generation": 2
+    },
+    "expect": {
+      "generation": 3
+    }
+  },
+  {
+    "action": "record-evidence-diagnostic",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "turn": 1,
+      "check": "reference-reconciliation"
+    },
+    "expect": {
+      "diagnostic": {
+        "metric": "weathered-brick-lab-compatibility",
+        "expected": {
+          "samples": [
+            "P01",
+            "P02"
+          ],
+          "curing_day": 28,
+          "capillary_ratio_permille": [
+            860,
+            1210
+          ],
+          "max_compression_mpa10": 56
+        },
+        "observed": {
+          "matched_samples": 2,
+          "missing_samples": [],
+          "repeated_samples": [],
+          "outside_capillary_band": [],
+          "overstrength_samples": [],
+          "unregistered_samples": []
+        },
+        "failed": [],
+        "violation_count": 0
+      },
+      "issuable": true
+    }
+  },
+  {
+    "action": "diagnose-mortar-compatibility",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "channel": "conservation-desk",
+      "query": {
+        "words": "西窗 毛细吸水",
+        "site": "kiln-lane-house",
+        "panel": "bay-c-west",
+        "recipe": "trial-lime-12",
+        "campaign": "spring-28",
+        "method": "capillary-scale-a"
+      }
+    },
+    "expect": {
+      "diagnostic": {
+        "metric": "weathered-brick-lab-compatibility",
+        "expected": {
+          "samples": [
+            "P01",
+            "P02"
+          ],
+          "curing_day": 28,
+          "capillary_ratio_permille": [
+            860,
+            1210
+          ],
+          "max_compression_mpa10": 56
+        },
+        "observed": {
+          "matched_samples": 2,
+          "missing_samples": [],
+          "repeated_samples": [],
+          "outside_capillary_band": [],
+          "overstrength_samples": [],
+          "unregistered_samples": []
+        },
+        "failed": [],
+        "violation_count": 0
+      },
+      "issuable": true,
+      "violation_count": 0
+    }
+  },
+  {
+    "action": "diagnostic-run-history",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "check": "reference-reconciliation"
+    },
+    "expect": {
+      "runs": [
+        {
+          "generation": 3,
+          "state": "mortar_evidence_ready"
+        },
+        {
+          "generation": 2,
+          "state": "mortar_compatibility_review"
+        }
+      ]
+    }
+  },
+  {
+    "action": "refine-evidence-question",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "expected_turn": 1,
+      "change": {
+        "words": "精确引用"
+      }
+    },
+    "expect": {
+      "turn": 2,
+      "decision": {
+        "state": "mortar_evidence_ready",
+        "issuable": true,
+        "panel": "bay-c-west",
+        "recipe": "trial-lime-12",
+        "curing_day": 28,
+        "method": "capillary-scale-a",
+        "diagnostic": {
+          "metric": "weathered-brick-lab-compatibility",
+          "expected": {
+            "samples": [
+              "P01",
+              "P02"
+            ],
+            "curing_day": 28,
+            "capillary_ratio_permille": [
+              860,
+              1210
+            ],
+            "max_compression_mpa10": 56
+          },
+          "observed": {
+            "matched_samples": 2,
+            "missing_samples": [],
+            "repeated_samples": [],
+            "outside_capillary_band": [],
+            "overstrength_samples": [],
+            "unregistered_samples": []
+          },
+          "failed": [],
+          "violation_count": 0
+        }
+      }
+    }
+  },
+  {
+    "action": "prepare-evidence-copy",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "copy": "verified-copy",
+      "turn": 2
+    },
+    "expect": {
+      "status": "pending"
+    }
+  },
+  {
+    "action": "issue-evidence-copy",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "copy": "verified-copy"
+    },
+    "expect": {
+      "status": "issued",
+      "edition": "verified-edition"
+    }
+  },
+  {
+    "action": "revoke-audience",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "expected_epoch": 1
+    },
+    "expect": {
+      "epoch": 2
+    }
+  },
+  {
+    "action": "read-current-evidence",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "turn": 1
+    },
+    "error": 403
+  }
+]
