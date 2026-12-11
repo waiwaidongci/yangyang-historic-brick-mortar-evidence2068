@@ -1,5 +1,5 @@
 """Wire each guide's actions through the same transactional operator interface."""
-from . import audiences, decisions, desk, index, releases
+from . import audiences, brick_recheck, decisions, desk, index, releases, west_window
 
 
 def configure(db):
@@ -7,6 +7,7 @@ def configure(db):
     audiences.configure(db)
     index.configure(db)
     desk.configure(db)
+    brick_recheck.configure(db)
 
 
 def stage(db, data):
@@ -42,5 +43,9 @@ ACTIONS = {
     "issue-evidence-copy": desk.issue,
     "withdraw-evidence-copy": desk.withdraw,
 }
+
+# West Window verification entry and the brick-position recheck workflow.
+ACTIONS.update(west_window.ACTIONS)
+ACTIONS.update(brick_recheck.ACTIONS)
 
 REPLAY_ACTIONS = set()

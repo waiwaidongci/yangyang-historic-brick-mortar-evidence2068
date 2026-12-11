@@ -45,17 +45,48 @@ def unverified():
     return result("evidence_unavailable", False), []
 
 
+def _bounded_citations(decision, distinct):
+    """Keep the decision's batch complete when the wall holds many cards.
+
+    The citation list is bounded for proof handling, but a wall supplemented
+    with dozens of cards at another curing age must not erase the 28-day batch
+    that the compatibility decision is about.  When the bound is exceeded the
+    decision-relevant batch (reference, register and same-curing-day checks)
+    is returned first and alone when it fits; otherwise the priority ordering
+    fills the bound.
+    """
+    if len(distinct) <= 64:
+        return list(distinct.values())
+    expected_day = (decision.get("diagnostic") or {}).get("expected", {}).get("curing_day")
+
+    def batch_class(row):
+        payload = row["payload"]
+        kind = payload["kind"]
+        if kind in ("substrate-reference", "sampling-register"):
+            return 0
+        if kind == "lab-check" and payload["details"].get("day") == expected_day:
+            return 1
+        return 2
+
+    rows = list(distinct.values())
+    batch = [row for row in rows if batch_class(row) <= 1]
+    if batch and len(batch) <= 64:
+        return batch
+    ordered = sorted(rows, key=lambda row: (batch_class(row),))
+    # Stable sort preserves the original ranking inside each priority class.
+    return ordered[:64]
+
+
 def compile_answer(query, ranked, reader, channel, hidden, clock):
     decision, citations = decide(query, ranked, reader, channel, hidden, clock)
     eligible = {row["document"]: row for _, row in ranked}
     distinct = {row["document"]: row for row in citations}
     if any(eligible.get(name) != row for name, row in distinct.items()):
         raise RuntimeError("Citation must come from the visible evidence set")
-    if len(distinct) > 64:
-        return result("refinement_required", False), []
-    if decision["issuable"] and not distinct:
+    references = _bounded_citations(decision, distinct)
+    if decision["issuable"] and not references:
         raise RuntimeError("An issuable decision requires at least one citation")
-    return decision, list(distinct.values())
+    return decision, references
 
 
 def union_spans(spans):

@@ -64,3 +64,10 @@ Makefile             test、demo 和 run 快捷命令
 - [HTTP 接口](docs/API.md)与[HTTP 示例请求](examples/actions.http)
 - [端到端演示](docs/SCENARIO.md)
 - [备份与恢复](docs/OPERATIONS.md)
+- [西窗查证与砖位复查单](docs/BRICK_RECHECK.md)
+
+西窗场景：用 `verify-west-window-batch` 从含 59 张七天龄期卡的版次中精确取回
+28 天吸水超限试件，再用 `open-brick-recheck-order` 按登记对应关系与底片目录
+开出带 Pareto 指标（最坏伤缝、平均夜数）的砖位复查单，经
+`claim-brick-recheck-task` / `submit-brick-recheck-reply` /
+`read-brick-recheck-order` 完成并发领取、中断恢复与回读闭环。
